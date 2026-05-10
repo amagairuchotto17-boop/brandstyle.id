@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Oswald:wght@700&display=swap');
+
+:root {
+    --brown-bg: #a67b5b;
+    --blue-accent: #c6b682;
+    --yellow-accent: #f9d893;
+    --text-main: #333;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #3d2d1e;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-main);
+    padding: 40px;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 30px;              
+}
+
+/* --- HEADER & FOOTER SEMANTIK --- */
+header, footer {
+    width: 100%;
+    max-width: 1350px;
+    background-color: var(--white);
+    padding: 25px 40px;
+    border: 1px solid #5f3a3a;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    color: var(--brown-bg);
+    letter-spacing: 2px;
+}
+
+header p {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: #444;
+}
+
+/* --- MASTER LAYOUT --- */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 30px;
+    max-width: 1350px;
+    width: 100%;
+}
+
+/* --- SISI KIRI (HERO COVER) --- */
+.hero-section {
+    background-color: var(--white);
+    position: relative;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    min-height: 900px;
+}
+
+.hero-brown-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 75%;
+    height: 100%;
+    background-color: var(--brown-bg);
+    z-index: 1;
+}
+
+.vertical-title {
+    position: absolute;
+    left: -10px;
+    top: 50px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 7.5rem;
+    font-weight: 900;
+    color: var(--white);
+    z-index: 2;
+    letter-spacing: -2px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    margin-left: 20px;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    border: 15px solid var(--white);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.blue-outline {
+    position: absolute;
+    top: 30px;
+    right: -25px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--blue-accent);
+    z-index: -1;
+}
+
+.dot-deco {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: grid;
+    grid-template-columns: repeat(4, 4px);
+    gap: 5px;
+}
+.dot { width: 4px; height: 4px; background: var(--blue-accent); border-radius: 50%; }
+
+.intro-text { margin-top: 20px; }
+.intro-text h2 { font-weight: 300; font-size: 1.8rem; margin-bottom: 5px; }
+
+.name-highlight {
+    background-color: var(--blue-accent);
+    display: inline-block;
+    padding: 8px 35px;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #261313;
+    margin-bottom: 20px;
+}
+
+.bio-info {
+    border-top: 1px solid #534a4a;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #453232;
+}
+
+/* --- SISI KANAN (MAGAZINE GRID) --- */
+.magazine-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.mag-card {
+    background: var(--white);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    border: 1px solid #5f3a3a;
+    overflow: hidden;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.mag-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(59, 38, 38, 0.08);
+}
+
+.card-deco-squares {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 5;
+}
+.square { width: 12px; height: 12px; }
+
+.mag-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e0f0f;
+}
+
+.mag-header .num { font-size: 1.5rem; font-weight: 900; font-family: 'Oswald', sans-serif; }
+.mag-header .cat { font-size: 0.75rem; font-weight: 700; color: var(--brown-bg); text-transform: uppercase; letter-spacing: 1px; }
+
+.mag-image {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f500;
+}
+
+.mag-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.mag-card:hover .mag-image img { transform: scale(1.08); }
+
+.img-overlay-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    height: 50%;
+    background: var(--brown-bg);
+    opacity: 0.6;
+    z-index: 2;
+}
+
+.mag-content { padding: 25px; }
+.mag-content h3 { font-size: 1.2rem; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; transition: color 0.3s;}
+.mag-content p { font-size: 0.8rem; color: #231f1f; line-height: 1.5; }
+
+/* --- STYLING FORMULIR --- */
+.form-group {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.form-group input {
+    padding: 12px;
+    width: 250px;
+    border: 1px solid #ccc;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+}
+.form-group button {
+    padding: 12px 25px;
+    background-color: var(--brown-bg);
+    color: var(--white);
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Montserrat', sans-serif;
+}
+.form-group button:hover { background-color: var(--text-main); }
+#form-message { margin-top: 15px; font-weight: 700; font-size: 0.9rem; }
+
+/* --- UTILS --- */
+.bg-brown { background-color: var(--brown-bg); }
+.bg-b { background-color: var(--blue-accent); }
+.bg-y { background-color: var(--yellow-accent); }
+
+/* --- RESPONSIVITAS --- */
+@media (max-width: 1100px) {
+    .container { grid-template-columns: 1fr; }
+    .hero-section { min-height: auto; }
+}
